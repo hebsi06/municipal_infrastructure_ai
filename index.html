@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Municipal Infrastructure AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+
+        /* =========================================================
+           ADDITIVE ADVANCED DECISION INTELLIGENCE STYLES
+           Existing style.css and existing UI are preserved.
+           ========================================================= */
+
+        .advanced-decision-card {
+            margin-top: 20px;
+        }
+
+        .advanced-decision-card .card-header p {
+            margin: 6px 0 0;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .advanced-tool {
+            border-top: 1px solid #e3e6e8;
+            padding: 15px 0;
+        }
+
+        .advanced-tool:first-of-type {
+            border-top: 0;
+        }
+
+        .advanced-tool summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: #155e75;
+        }
+
+        .advanced-controls {
+            display: flex;
+            align-items: end;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .advanced-controls label {
+            min-width: 180px;
+        }
+
+        .advanced-controls input,
+        .advanced-controls select {
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .advanced-unit {
+            color: #777;
+            font-size: 12px;
+            padding-bottom: 10px;
+        }
+
+        .advanced-result {
+            margin-top: 12px;
+            padding: 14px;
+            background: #f8fafb;
+            border: 1px solid #e1e5e8;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        .advanced-result table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        .advanced-result th,
+        .advanced-result td {
+            padding: 8px;
+            border-bottom: 1px solid #e1e5e8;
+            text-align: left;
+        }
+
+        .advanced-result .advanced-good {
+            font-weight: 700;
+        }
+
+        .advanced-result .advanced-list {
+            margin: 8px 0 0 18px;
+            padding: 0;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- ===================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="logo">
+
+            <h2>
+                Municipal AI
+            </h2>
+
+            <p>
+                Decision Intelligence
+            </p>
+
+        </div>
+
+
+        <nav class="navigation">
+
+
+            <button
+                class="nav-button active"
+                data-page="dataPage"
+                onclick="showPage('dataPage', this)"
+            >
+
+                <span>
+                    01
+                </span>
+
+                Infrastructure Data
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-page="predictionPage"
+                onclick="showPage('predictionPage', this)"
+            >
+
+                <span>
+                    02
+                </span>
+
+                Future Prediction
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-page="riskPage"
+                onclick="showPage('riskPage', this)"
+            >
+
+                <span>
+                    03
+                </span>
+
+                Risk Assessment
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-page="priorityPage"
+                onclick="showPage('priorityPage', this)"
+            >
+
+                <span>
+                    04
+                </span>
+
+                Priority Evolution
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-page="consequencePage"
+                onclick="showPage('consequencePage', this)"
+            >
+
+                <span>
+                    05
+                </span>
+
+                Decision Consequences
+
+            </button>
+
+
+            <button
+                class="nav-button"
+                data-page="dashboardPage"
+                onclick="showPage('dashboardPage', this)"
+            >
+
+                <span>
+                    06
+                </span>
+
+                Final Dashboard
+
+            </button>
+
+
+        </nav>
+
+
+    </aside>
+
+
+
+    <!-- ===================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- ================================================= -->
+        <!-- HEADER -->
+        <!-- ================================================= -->
+
+        <header class="header">
+
+
+            <div>
+
+                <h1 id="pageTitle">
+                    Municipal Infrastructure Data
+                </h1>
+
+                <p>
+                    AI-assisted sustainable infrastructure planning
+                </p>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- ================================================= -->
+        <!-- 01. INFRASTRUCTURE DATA -->
+        <!-- ================================================= -->
+
+        <section
+            id="dataPage"
+            class="page active"
+            style="display:block;"
+        >
+
+
+            <div class="page-title">
+
+
+                <h2>
+                    Infrastructure Data
+                </h2>
+
+
+                <p>
+                    Enter infrastructure details to begin AI analysis.
+                </p>
+
+
+            </div>
+
+
+
+            <div class="card">
+
+
+                <form id="infraForm">
+
+
+                    <div class="form-grid">
+
+
+                        <!-- PROJECT NAME -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Project Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                required
+                                placeholder="Example: North Zone Bridge"
+                            >
+
+                        </div>
+
+
+
+                        <!-- INFRASTRUCTURE TYPE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Infrastructure Type
+                            </label>
+
+                            <select
+                                id="type"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Type
+                                </option>
+
+                                <option value="Road">
+                                    Road
+                                </option>
+
+                                <option value="Bridge">
+                                    Bridge
+                                </option>
+
+                                <option value="Drainage">
+                                    Drainage
+                                </option>
+
+                                <option value="Water Supply">
+                                    Water Supply
+                                </option>
+
+                                <option value="Sewage">
+                                    Sewage
+                                </option>
+
+                                <option value="Street Light">
+                                    Street Light
+                                </option>
+
+                                <option value="Public Building">
+                                    Public Building
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Status
+                            </label>
+
+                            <select
+                                id="status"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Status
+                                </option>
+
+                                <option value="Existing">
+                                    Existing
+                                </option>
+
+                                <option value="New or Proposed">
+                                    New or Proposed
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- LOCATION -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="location"
+                                required
+                                placeholder="Example: North Zone"
+                            >
+
+                        </div>
+
+
+
+                        <!-- CONDITION -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Current Condition (%)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="condition"
+                                min="0"
+                                max="100"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- AGE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Age (Years)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="age"
+                                min="0"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- POPULATION -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Population Served
+                            </label>
+
+                            <input
+                                type="number"
+                                id="population"
+                                min="0"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- COST -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Estimated Cost
+                            </label>
+
+                            <input
+                                type="number"
+                                id="cost"
+                                min="0"
+                                required
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- FORM ERROR -->
+
+                    <div
+                        id="formError"
+                        style="
+                            display:none;
+                            color:#dc2626;
+                            font-weight:600;
+                            margin-top:12px;
+                        "
+                    >
+                    </div>
+
+
+
+                    <!-- FORM BUTTONS -->
+
+                    <div class="form-actions">
+
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            onclick="addProject()"
+                        >
+
+                            Add Project
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            id="runAnalysisButton"
+                            class="primary-button"
+                            onclick="analyzeAllProjects()"
+                            disabled
+                        >
+
+                            Run AI Analysis
+
+                        </button>
+
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+
+
+            <!-- PROJECT LIST -->
+
+            <div
+                class="card"
+                id="projectListContainer"
+            >
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Projects Added
+                    </h3>
+
+                </div>
+
+
+                <div id="projectList">
+
+                    <p class="empty-message">
+                        No projects added yet.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- 02. FUTURE PREDICTION -->
+        <!-- ================================================= -->
+
+        <section
+            id="predictionPage"
+            class="page"
+            style="display:none;"
+        >
+
+
+            <div class="page-title">
+
+                <h2>
+                    Future Prediction
+                </h2>
+
+                <p>
+                    Understand how infrastructure demand and condition may change.
+                </p>
+
+            </div>
+
+
+
+            <!-- PROJECT SELECTOR -->
+
+            <div class="selector-card">
+
+                <label>
+                    Select Project
+                </label>
+
+                <select
+                    id="predictionProjectSelector"
+                    onchange="changeSelectedProject(this.value)"
+                >
+                </select>
+
+            </div>
+
+
+
+            <div
+                id="predictionProjectInfo"
+                class="project-info"
+            >
+            </div>
+
+
+
+            <!-- CURRENT VS FUTURE -->
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Current vs Future
+                    </h3>
+
+                </div>
+
+
+
+                <table
+                    class="comparison-table"
+                    style="
+                        width:100%;
+                        border-collapse:collapse;
+                        text-align:center;
+                    "
+                >
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th
+                                style="text-align:left;"
+                            >
+                                Indicator
+                            </th>
+
+                            <th>
+                                Current
+                            </th>
+
+                            <th>
+                                Future
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td
+                                style="text-align:left;"
+                            >
+                                <strong>
+                                    Condition
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <strong id="currentCondition">
+                                    -
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                <strong id="futureCondition">
+                                    -
+                                </strong>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td
+                                style="text-align:left;"
+                            >
+                                <strong>
+                                    Demand
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <strong id="currentDemand">
+                                    -
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                <strong id="futureDemand">
+                                    -
+                                </strong>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td
+                                style="text-align:left;"
+                            >
+                                <strong>
+                                    Population
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                <strong id="currentPopulation">
+                                    -
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                <strong id="futurePopulation">
+                                    -
+                                </strong>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+
+            <!-- POPULATION SERVED -->
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Population Served
+                    </h3>
+
+                </div>
+
+
+                <strong id="populationServed">
+                    -
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- FUTURE OUTLOOK -->
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Future Outlook
+                    </h3>
+
+                </div>
+
+
+                <div
+                    id="predictionExplanation"
+                    class="simple-explanation"
+                >
+                </div>
+
+
+            </div>
+
+
+
+            <!-- DETAILED VALUES -->
+
+            <details
+                class="technical-details"
+                id="predictionTechnicalDetails"
+            >
+
+
+                <summary>
+                    View detailed prediction values
+                </summary>
+
+
+                <div class="technical-content">
+
+
+                    <table class="prediction-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Period
+                                </th>
+
+                                <th>
+                                    Demand
+                                </th>
+
+                                <th>
+                                    Condition
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="predictionTable">
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </details>
+
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- 03. RISK ASSESSMENT -->
+        <!-- ================================================= -->
+
+        <section
+            id="riskPage"
+            class="page"
+            style="display:none;"
+        >
+
+
+            <div class="page-title">
+
+                <h2>
+                    Risk Assessment
+                </h2>
+
+                <p>
+                    Identify infrastructure projects that may require attention.
+                </p>
+
+            </div>
+
+
+
+            <div class="selector-card">
+
+                <label>
+                    Select Project
+                </label>
+
+                <select
+                    id="riskProjectSelector"
+                    onchange="changeSelectedProject(this.value)"
+                >
+                </select>
+
+            </div>
+
+
+
+            <div
+                id="riskProjectInfo"
+                class="project-info"
+            >
+            </div>
+
+
+
+            <div class="risk-main-card">
+
+
+                <div class="risk-result">
+
+                    <span>
+                        Risk Level
+                    </span>
+
+                    <strong id="riskLabel">
+                        -
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Why is this risk level?
+                    </h3>
+
+                </div>
+
+
+                <div
+                    id="riskExplanation"
+                    class="simple-explanation"
+                >
+                </div>
+
+
+            </div>
+
+
+
+            <details class="technical-details">
+
+
+                <summary>
+                    View detailed risk information
+                </summary>
+
+
+                <div class="technical-content">
+
+
+                    <div class="technical-row">
+
+                        <span>
+                            Risk Score
+                        </span>
+
+                        <strong id="riskScore">
+                            -
+                        </strong>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <h4>
+                            Risk Factors
+                        </h4>
+
+                        <div id="riskFactors">
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </details>
+
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- 04. PRIORITY EVOLUTION -->
+        <!-- ================================================= -->
+
+        <section
+            id="priorityPage"
+            class="page"
+            style="display:none;"
+        >
+
+
+            <div class="page-title">
+
+                <h2>
+                    Priority Evolution
+                </h2>
+
+                <p>
+                    See how infrastructure priority may change over time.
+                </p>
+
+            </div>
+
+
+
+            <div class="selector-card">
+
+
+                <label>
+                    Select Project
+                </label>
+
+
+                <select
+                    id="priorityProjectSelector"
+                    onchange="changeSelectedProject(this.value)"
+                >
+                </select>
+
+
+            </div>
+
+
+
+            <div
+                id="priorityProjectInfo"
+                class="project-info"
+            >
+            </div>
+
+
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Priority Timeline
+                    </h3>
+
+                </div>
+
+
+                <div
+                    id="timeline"
+                    class="timeline"
+                >
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- 05. DECISION CONSEQUENCES -->
+        <!-- ================================================= -->
+
+        <section
+            id="consequencePage"
+            class="page"
+            style="display:none;"
+        >
+
+
+            <div class="page-title">
+
+
+                <h2>
+                    Decision Consequences
+                </h2>
+
+
+                <p>
+                    Understand the possible effect of implementing or delaying the project.
+                </p>
+
+
+            </div>
+
+
+
+            <div class="selector-card">
+
+
+                <label>
+                    Select Project
+                </label>
+
+
+                <select
+                    id="consequenceProjectSelector"
+                    onchange="changeSelectedProject(this.value)"
+                >
+                </select>
+
+
+            </div>
+
+
+
+            <div
+                id="consequenceProjectInfo"
+                class="project-info"
+            >
+            </div>
+
+
+
+            <div class="card">
+
+
+                <div id="consequenceContent">
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================================================= -->
+        <!-- 06. FINAL DASHBOARD -->
+        <!-- ================================================= -->
+
+        <section
+            id="dashboardPage"
+            class="page"
+            style="display:none;"
+        >
+
+
+            <div class="page-title">
+
+
+                <h2>
+                    Final Decision Dashboard
+                </h2>
+
+
+                <p>
+                    A simple summary of the AI analysis and recommended infrastructure action.
+                </p>
+
+
+            </div>
+
+
+
+            <!-- PROJECT SELECTOR -->
+
+            <div class="selector-card">
+
+
+                <label>
+                    Select Project
+                </label>
+
+
+                <select
+                    id="dashProject"
+                    onchange="changeSelectedProject(this.value)"
+                >
+                </select>
+
+
+            </div>
+
+
+
+            <!-- MAIN DECISION -->
+
+            <div class="dashboard-main-card">
+
+
+                <h3>
+
+                    Project:
+
+                    <span id="dashProjectName">
+                        -
+                    </span>
+
+                </h3>
+
+
+
+                <div class="decision-grid">
+
+
+                    <div class="decision-item">
+
+
+                        <span>
+                            Priority Level
+                        </span>
+
+
+                        <strong id="dashPriority">
+                            -
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div class="decision-item">
+
+
+                        <span>
+                            Risk Level
+                        </span>
+
+
+                        <strong id="dashRisk">
+                            -
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div class="decision-item">
+
+
+                        <span>
+                            Recommended Action
+                        </span>
+
+
+                        <strong id="dashAction">
+                            -
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- WHY THIS DECISION -->
+            <!-- ================================================= -->
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Why this decision?
+                    </h3>
+
+                </div>
+
+
+                <div
+                    id="simpleDecisionReasons"
+                >
+                </div>
+
+
+                <div
+                    id="dashExplanation"
+                    class="simple-explanation"
+                >
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- TECHNICAL INFORMATION -->
+            <!-- ================================================= -->
+
+            <details
+                class="technical-details"
+            >
+
+
+                <summary>
+                    View technical AI analysis
+                </summary>
+
+
+                <div class="technical-content">
+
+
+                    <div class="technical-section">
+
+
+                        <h4>
+                            Optimization Details
+                        </h4>
+
+
+                        <div id="optimizationDetails">
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="technical-section">
+
+
+                        <h4>
+                            Important Factors
+                        </h4>
+
+
+                        <div id="featureImportance">
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </details>
+
+
+
+            <!-- ================================================= -->
+            <!-- PROJECT RANKING -->
+            <!-- ================================================= -->
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Project Priority Ranking
+                    </h3>
+
+                </div>
+
+
+                <div id="rankingList">
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ===================================================== -->
+            <!-- ADVANCED DECISION INTELLIGENCE -->
+            <!-- ADDITIVE - EXISTING DASHBOARD ABOVE IS PRESERVED -->
+            <!-- ===================================================== -->
+
+            <div
+                class="card advanced-decision-card"
+            >
+
+
+                <div class="card-header">
+
+                    <h3>
+                        Advanced Decision Intelligence
+                    </h3>
+
+                    <p>
+                        Explore scenarios, budget choices, future municipal state, intervention impact and project dependencies.
+                    </p>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- 1. WHAT-IF SCENARIO SIMULATOR -->
+                <!-- ================================================= -->
+
+                <details
+                    class="advanced-tool"
+                    open
+                >
+
+
+                    <summary>
+                        1. What-If Scenario Simulator
+                    </summary>
+
+
+
+                    <div class="advanced-controls">
+
+
+                        <label>
+
+                            Compare Horizon
+
+                            <select id="whatIfHorizon">
+
+
+                                <option value="1">
+                                    1 Year
+                                </option>
+
+
+                                <option
+                                    value="3"
+                                    selected
+                                >
+                                    3 Years
+                                </option>
+
+
+                                <option value="5">
+                                    5 Years
+                                </option>
+
+
+                            </select>
+
+                        </label>
+
+
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            onclick="runWhatIfScenario()"
+                        >
+
+                            Run Scenario
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <div
+                        id="whatIfResult"
+                        class="advanced-result"
+                    >
+
+                        Run a scenario to compare intervention with delay.
+
+                    </div>
+
+
+                </details>
+
+
+
+                <!-- ================================================= -->
+                <!-- 2. BUDGET-CONSTRAINED OPTIMIZATION -->
+                <!-- ================================================= -->
+
+                <details
+                    class="advanced-tool"
+                >
+
+
+                    <summary>
+                        2. Budget-Constrained Optimization
+                    </summary>
+
+
+
+                    <div class="advanced-controls">
+
+
+                        <label>
+
+                            Available Budget
+
+                            <input
+                                id="budgetInput"
+                                type="number"
+                                min="0"
+                                step="0.1"
+                                placeholder="Example: 50"
+                            >
+
+                        </label>
+
+
+
+                        <span class="advanced-unit">
+
+                            Budget unit follows the project cost input.
+
+                        </span>
+
+
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            onclick="runBudgetOptimization()"
+                        >
+
+                            Optimize Budget
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <div
+                        id="budgetResult"
+                        class="advanced-result"
+                    >
+
+                        Enter a budget to select the strongest project combination.
+
+                    </div>
+
+
+                </details>
+
+
+
+                <!-- ================================================= -->
+                <!-- 3. FUTURE STATE / DIGITAL TWIN -->
+                <!-- ================================================= -->
+
+                <details
+                    class="advanced-tool"
+                >
+
+
+                    <summary>
+                        3. Infrastructure Digital Twin — Future State
+                    </summary>
+
+
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="runFutureStateSimulation()"
+                    >
+
+                        Simulate Future State
+
+                    </button>
+
+
+
+                    <div
+                        id="futureStateResult"
+                        class="advanced-result"
+                    >
+
+                        Simulate the combined condition, demand and risk of the analyzed infrastructure portfolio.
+
+                    </div>
+
+
+                </details>
+
+
+
+                <!-- ================================================= -->
+                <!-- 4. INTERVENTION IMPACT -->
+                <!-- ================================================= -->
+
+                <details
+                    class="advanced-tool"
+                >
+
+
+                    <summary>
+                        4. Intervention Impact Prediction
+                    </summary>
+
+
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="runInterventionImpact()"
+                    >
+
+                        Evaluate Impact
+
+                    </button>
+
+
+
+                    <div
+                        id="interventionResult"
+                        class="advanced-result"
+                    >
+
+                        Compare the selected project's projected outcome with and without intervention.
+
+                    </div>
+
+
+                </details>
+
+
+
+                <!-- ================================================= -->
+                <!-- 5. DEPENDENCY ANALYSIS -->
+                <!-- ================================================= -->
+
+                <details
+                    class="advanced-tool"
+                >
+
+
+                    <summary>
+                        5. Project Dependency Analysis
+                    </summary>
+
+
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="runDependencyAnalysis()"
+                    >
+
+                        Analyze Dependencies
+
+                    </button>
+
+
+
+                    <div
+                        id="dependencyResult"
+                        class="advanced-result"
+                    >
+
+                        Identify location-based project sequencing requirements.
+
+                    </div>
+
+
+                </details>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script
+    src="{{ url_for('static', filename='app.js') }}"
+>
+</script>
+
+
+</body>
+
+</html>
