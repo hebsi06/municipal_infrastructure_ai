@@ -22,6 +22,12 @@ AI Driven Decision Intelligence For Sustainable Municipal Infrastructure Priorit
 7. Weighted Sum Model — Multi-Objective Optimization
 8. Rule-Based Decision Logic — Decision Recommendation
 
+# AI-Driven Decision Intelligence for Municipal Infrastructure
+
+🚀 **Live Website:** https://municipal-infrastructure-ai-i5mc.onrender.com/
+
+An AI-powered decision-support system for prioritizing municipal infrastructure projects using risk assessment, future prediction and cost-constrained optimization.
+
 ## Run in VS Code
 
 PowerShell:
